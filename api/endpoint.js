@@ -9,7 +9,7 @@ export default async function handler(req, res) {
 
   // Check for API key in header (case-insensitive)
   const apiKey = req.headers['x-api-key'] || req.headers['X-API-Key'];
-  const expectedApiKey = process.env.API_KEY;
+  const expectedApiKey = process.env.API_KEY?.trim();
 
   if (!expectedApiKey) {
     return res.status(500).json({ 
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
     });
   }
 
-  if (!apiKey || apiKey !== expectedApiKey) {
+  if (!apiKey || apiKey.trim() !== expectedApiKey) {
     return res.status(401).json({ 
       error: 'Unauthorized',
       message: 'Invalid or missing API key' 
