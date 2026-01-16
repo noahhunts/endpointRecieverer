@@ -7,8 +7,8 @@ export default async function handler(req, res) {
     });
   }
 
-  // Check for API key in header
-  const apiKey = req.headers['x-api-key'];
+  // Check for API key in header (case-insensitive)
+  const apiKey = req.headers['x-api-key'] || req.headers['X-API-Key'];
   const expectedApiKey = process.env.API_KEY;
 
   if (!expectedApiKey) {
