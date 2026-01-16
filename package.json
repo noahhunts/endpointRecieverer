@@ -1,0 +1,21 @@
+{
+  "name": "endpoint-receiver",
+  "version": "1.0.0",
+  "description": "Simple API endpoint to receive JSON POST requests with API key authentication",
+  "main": "api/endpoint.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel"
+  },
+  "keywords": [
+    "api",
+    "endpoint",
+    "webhook",
+    "receiver"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.x"
+  }
+}
